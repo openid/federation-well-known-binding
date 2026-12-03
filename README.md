@@ -8,7 +8,7 @@ This specification binds an OpenID Federation 1.1 Entity to the documents it pub
 
 ## Status
 
-This is an individual draft for the OpenID Connect Working Group. It has not been adopted by the working group.
+This document is currently being worked on by the OpenID Foundation AB/Connect Working Group.
 
 ## Builds
 
