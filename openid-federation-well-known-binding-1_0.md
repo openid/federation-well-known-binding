@@ -1,11 +1,11 @@
 %%%
-title = "OpenID Federation Well-Known Binding 1.0"
+title = "OpenID Federation Well-Known Binding 1.0 - Draft 00"
 abbrev = "OpenID-Federation-WK-Binding"
 ipr = "none"
 workgroup = "OpenID Connect"
 keyword = ["federation", "trust mark", "well-known", "metadata", "jwks", "digest"]
 category = "std"
-date = 2026-11-11T00:00:00Z
+date = 2026-12-07T00:00:00Z
 
 [seriesInfo]
 name = "Internet-Draft"
@@ -90,7 +90,43 @@ Optionally, a well-known document that is a JSON object can also state which of 
 
 .# Notices
 
-[OpenID Foundation copyright and IPR notices, per OIDF specification boilerplate.]
+Copyright (c) 2026 The OpenID Foundation.
+
+The OpenID Foundation (OIDF) grants to any Contributor, developer,
+implementer, or other interested party a non-exclusive, royalty free,
+worldwide copyright license to reproduce, prepare derivative works from,
+distribute, perform and display, this Implementers Draft, Final
+Specification, or Final Specification Incorporating Errata Corrections
+solely for the purposes of (i) developing specifications,
+and (ii) implementing Implementers Drafts, Final Specifications,
+and Final Specification Incorporating Errata Corrections based
+on such documents, provided that attribution be made to the OIDF as the
+source of the material, but that such attribution does not indicate an
+endorsement by the OIDF.
+
+The technology described in this specification was made available
+from contributions from various sources, including members of the OpenID
+Foundation and others. Although the OpenID Foundation has taken steps to
+help ensure that the technology is available for distribution, it takes
+no position regarding the validity or scope of any intellectual property
+or other rights that might be claimed to pertain to the implementation
+or use of the technology described in this specification or the extent
+to which any license under such rights might or might not be available;
+neither does it represent that it has made any independent effort to
+identify any such rights. The OpenID Foundation and the contributors to
+this specification make no (and hereby expressly disclaim any)
+warranties (express, implied, or otherwise), including implied
+warranties of merchantability, non-infringement, fitness for a
+particular purpose, or title, related to this specification, and the
+entire risk as to implementing this specification is assumed by the
+implementer. The OpenID Intellectual Property Rights policy
+(found at openid.net) requires
+contributors to offer a patent promise not to assert certain patent
+claims against other contributors and against implementers.
+OpenID invites any interested party to bring to its attention any
+copyrights, patents, patent applications, or other proprietary rights
+that may cover technology that may be required to practice this
+specification.
 
 {mainmatter}
 
@@ -409,37 +445,6 @@ This specification requests registration of the following in the "OAuth Extensio
 - Whether to register `trust_mark_types` and `trust_mark_types_required` in the "OAuth Authorization Server Metadata" [@!RFC8414] and "OAuth Protected Resource Metadata" [@!RFC9728] registries.
 - Whether members of a `well_known_bindings` member value need a registry, or whether the naming convention in (#well-known-bindings) is enough.
 
-# Document History
-
-*Note: This section is to be removed before publication.*
-
-- -02
-    - Verification reads no Entity Type metadata, Resolved Metadata, or `metadata_policy`, so a Superior's metadata does not reach covered documents. Removed the Metadata Precedence section and the permission to omit REQUIRED members from Entity Type metadata ((#well-known-bindings)).
-    - A verifier that applies this specification performs every step, including Trust Chain validation, and fails closed on any failure. Removed verification without a Trust Chain and proceeding after a failure ((#verification), (#outcomes)).
-    - Step 6 fetches the covered document's `jwks_uri` after step 5, with no dependence on Resolved Metadata ((#verification)).
-    - Verification outcomes reduced to fail closed, non-participation on 404 or 410, retryable fetch failures, and the digest-mismatch re-fetch ((#outcomes)).
-    - A covered document is at the Entity Identifier with `/.well-known/` and its suffix appended, beside the Entity Configuration. Removed the section on identifiers with a path ((#peer-identifiers), (#why-beside)).
-    - The refusing Entity returns `trust_mark_required` itself, rather than a protocol adopting it, and it is registered in the OAuth Extensions Error Registry ((#errors)).
-    - `trust_mark_types_required` no longer refers finer-grained requirements to protocols ((#trust-mark-types-required)).
-    - Examples use AAuth and Web Bot Auth, and declare `federation_entity` with `organization_name` ((#examples)).
-- -01
-    - Moved the `jwks_uri` fetch after the covered document's digest check, so no URL from an unauthenticated document is dereferenced ((#verification), (#unauthenticated-content)).
-    - Added a Metadata Precedence section: Resolved Metadata governs members it carries, and Entity Type metadata MAY omit members a covered document carries.
-    - Added (#peer-identifiers): a protocol whose peer identifier is not an `https` URL defines the mapping to an Entity Identifier.
-    - Added (#outcomes): fail closed, transient versus authoritative failures, and at most one rate-limited Entity Configuration re-fetch on a digest mismatch. Resolves the first open issue of -00.
-    - Added (#protocol-key-compromise): revocation skips the update overlap, and residual exposure is the Entity Configuration lifetime.
-    - Scoped `trust_mark_types_required` to role at document granularity ((#trust-mark-types-required)).
-    - Named the convention for extension members that carry digests of a URL-valued member ((#well-known-bindings)).
-    - A `metadata_policy` that marks a member `essential` requires it in Entity Type metadata; the permission to omit covers only members no policy requires ((#well-known-bindings)).
-    - A verifier whose policy requires federation verification fetches `jwks_uri` only after the Trust Chain validates ((#verification)).
-    - Stated the key source when Resolved Metadata carries `jwks`, `signed_jwks_uri`, or `jwks_uri`.
-    - Members whose value must equal the Entity Identifier, such as `issuer`, may appear in both Entity Type metadata and the covered document.
-    - A 404 or 410 for the Entity Configuration is authoritative non-participation; transient failures may be cached briefly as failures ((#outcomes)).
-    - Stated what verification detects when the verifier's policy does not require it.
-    - Editorial: BCP 14 boilerplate, parenthesized cross-references.
-- -00
-    - Initial draft.
-
 # Acknowledgments
 
 TBD
@@ -701,3 +706,10 @@ The Trust Mark members need a document that can carry named members. Documents i
 ## Why Requirements Are Keyed by Well-Known Suffix
 
 A server often deals with counterparties in several roles, and may require different accreditation of each. The counterparty's well-known suffix names the role its document describes, without another identifier. It is also the suffix of the document in which the counterparty lists its own `trust_mark_types`. This is role at document granularity, which is as far as the suffix reaches ((#trust-mark-types-required)).
+
+# Document History
+
+*Note: This section is to be removed before publication.*
+
+- -00
+    - Initial draft.
