@@ -10,6 +10,8 @@ This specification binds an OpenID Federation 1.1 Entity to the documents it pub
 
 This is an individual draft for the OpenID Connect Working Group. It has not been adopted by the working group.
 
+The latest published draft is at [https://openid.net/specs/openid-federation-well-known-binding-1_0.html](https://openid.net/specs/openid-federation-well-known-binding-1_0.html).
+
 ## Builds
 
 You can view the latest editors' draft at [https://dickhardt.github.io/well-known-binding/main.html](https://dickhardt.github.io/well-known-binding/main.html).
